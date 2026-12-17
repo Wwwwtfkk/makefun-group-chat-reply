@@ -1,19 +1,20 @@
-"""The One Reply That Ends Any Group-Chat Argument: /output/entry.txt."""
-import os
+"""Group-chat peace treaty: a mock-official ruling plus dinner."""
 
-# Mock-official ruling: everyone wins, dinner settles it.
-LINE = (
+import os
+from pathlib import Path
+
+ENTRY = (
     "Motion carried: we're all right, nobody's convinced, and dinner's "
     "at seven — bring dessert, not evidence."
 )
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(LINE)
+def write_entry() -> str:
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(ENTRY + "\n", encoding="utf-8")
+    return ENTRY
 
 
 if __name__ == "__main__":
-    main()
+    print(write_entry())
